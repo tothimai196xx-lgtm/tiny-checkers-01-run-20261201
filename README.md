@@ -13,7 +13,7 @@ for the make.fun tiny-checkers bounty. One file, standard library only.
   ends the move), validated by perft against an independent reference.
 - PVS alpha-beta with transposition table, killer moves, history table,
   LMR and capture-only quiescence; iterative deepening to a fixed total
-  node budget (20,000 nodes a move, tapered by game ply), never a clock,
+  node budget (40,000 nodes a move, tapered by game ply), never a clock,
   so replays are deterministic.
 - Evaluation: material (man 100, king 130) + piece-square tables +
   a trade term, side-to-move tempo.
@@ -25,11 +25,12 @@ Run: `MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3 -P -s main.py`
 - Perft from the start position: 7 / 49 / 302 / 1469 (depths 1-4),
   matching an independent string-board implementation on 60 random
   positions; make/unmake and Zobrist hashing checked for consistency.
-- Practice trial-0 (kit env, local): Elo 1201, 6 won / 12 drawn / 6 lost.
-- Practice trial-1 (kit env, local): Elo 1278, 3 won / 16 drawn / 5 lost.
-- Fixed-level match vs house depth-8 (same seed): 5 won / 13 drawn /
-  6 lost, Elo 1224; vs house depth-4: 16 won / 8 drawn / 0 lost.
+- Practice trial-0 (kit env, local): Elo 1277.
+- Practice trial-1 (kit env, local): Elo 1170.
+- Practice trial-2 (kit env, local): Elo 1225.
+  Mean across the three trials: ~1222.
 - Head-to-head vs a depth-7 baseline built from the RULES description:
-  14/16 (12 won / 4 drawn / 0 lost, two batches of 8: 6.5/8 + 7.5/8).
+  15.5/16.
+- Think time: 276-282s per full game, inside the 360s limit.
 - Determinism: the same positions always give the same moves
   (fixed node budget, no clock, no unseeded randomness).
